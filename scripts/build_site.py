@@ -15,10 +15,49 @@ ICONS = {
     'network': '<svg viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="60" cy="60" r="39" stroke="currentColor" stroke-width="2"/><ellipse cx="60" cy="60" rx="18" ry="39" stroke="currentColor" stroke-width="2"/><path d="M23 47h74M23 73h74M60 21v78" stroke="currentColor" stroke-width="2"/></svg>',
     'auth': '<svg viewBox="0 0 120 120" fill="none" aria-hidden="true"><rect x="28" y="49" width="64" height="49" rx="5" stroke="currentColor" stroke-width="2"/><path d="M41 49V34a19 19 0 0 1 38 0v15" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="70" r="5" stroke="currentColor" stroke-width="2"/><path d="M60 75v9" stroke="currentColor" stroke-width="2"/></svg>',
 }
+# Sertifikalar: yeni bir sertifika eklemek için PDF'i kök klasöre koyup bu listeye bir satır ekle.
+# Sıra, sitedeki numaralandırmayı belirler (01, 02, ...).
+CERTIFICATES = [
+    {'file': 'ag-temelleri.pdf', 'date': '2026-01-02', 'provider': 'btk',
+     'tr': 'Ağ Temelleri', 'en': 'Network Fundamentals'},
+    {'file': 'siber-linux.pdf', 'date': '2025-12-31', 'provider': 'btk',
+     'tr': 'Siber Güvenliğe Giriş', 'en': 'Introduction to Cybersecurity'},
+    {'file': 'siber-guvenlik-giris.pdf', 'date': '2026-01-09', 'provider': 'btk',
+     'tr': 'Siber Güvenlikte Linux İşletim Sistemleri', 'en': 'Linux Operating Systems in Cybersecurity'},
+    {'file': 'python-siber.pdf', 'date': '2026-04-30', 'provider': 'btk',
+     'tr': 'Sıfırdan İleri Seviye Python Programlama', 'en': 'Python Programming: From Beginner to Advanced'},
+    {'file': 'etik-hacker-olma-kursu.pdf', 'date': '2026-12-06', 'provider': 'udemy', 'hours': 30.5,
+     'tr': 'Etik Hacker Olma Kursu', 'en': 'Ethical Hacking Course'},
+    {'file': 'etik-hacker-seviye-2-ag-ici-saldirilar.pdf', 'date': '2026-12-16', 'provider': 'udemy', 'hours': 14,
+     'tr': 'Etik Hacker Olma Kursu – Seviye 2: Ağ İçi Saldırılar', 'en': 'Ethical Hacking Course – Level 2: In-Network Attacks'},
+]
+PROVIDERS = {'btk': {'tr': 'BTK Akademi', 'en': 'BTK Academy'}, 'udemy': {'tr': 'Udemy', 'en': 'Udemy'}}
+MONTHS = {
+    'tr': ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'],
+    'en': ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+}
+
+
+def format_date(iso, lang):
+    year, month, day = iso.split('-')
+    return f"{day} {MONTHS[lang][int(month) - 1]} {year}"
+
+
+def format_provider(cert, lang):
+    name = PROVIDERS[cert['provider']][lang]
+    hours = cert.get('hours')
+    if hours is None:
+        return name
+    number = f"{hours:g}"
+    if lang == 'tr':
+        return f"{name} · {number.replace('.', ',')} saat"
+    return f"{name} · {number} {'hour' if hours == 1 else 'hours'}"
+
+
 COPY = {
  'tr': {
   'title': 'Ege Öğütücü | Python ve Backend Geliştirme Portföyü',
-  'description': 'Ege Öğütücü’nün kişisel portföyü. Python, backend geliştirme ve siber güvenlik odağındaki projeleri, BTK Akademi sertifikaları ve iletişim bilgileri.',
+  'description': 'Ege Öğütücü’nün kişisel portföyü. Python, backend geliştirme ve siber güvenlik odağındaki projeleri, BTK Akademi ve Udemy eğitim sertifikaları ve iletişim bilgileri.',
   'nav': ['Hakkımda', 'Projeler', 'Sertifikalar', 'İletişim'], 'skip': 'İçeriğe geç', 'language': 'EN', 'language_label': 'View this website in English', 'language_href': 'EN.html',
   'contact_short': 'Birlikte konuşalım', 'menu': 'Menüyü aç', 'menu_close': 'Menüyü kapat',
   'availability': 'Staj fırsatlarına açığım', 'role': 'Python, backend ve bitmeyen bir merak.',
@@ -37,16 +76,15 @@ COPY = {
   'project_titles': ['Python Pratik Projeleri', 'Python VPN & Ağ İzleme', 'Supabase Auth REST API'],
   'project_desc': ['Şehir hava durumunu wttr.in üzerinden alan uygulama, Hacker News başlıklarını çeken web scraping çalışması ve dört işlem yapan CLI hesap makinesi. Öğrendiklerimi küçük uygulamalarla pekiştiriyorum.', 'IP bilgisi ve konumu, CSV loglama, isteğe bağlı Telegram bildirimleri ve ping/hız testi yardımcıları içeren bir Python çalışması. Odak noktası ağ izleme ve tanılama; VPN tüneli yöneten bir servis değil.', 'Express ve Supabase Auth ile kayıt, giriş, çıkış ve token yenileme akışları. Bearer token ile korunan profil okuma/güncelleme endpoint’leri ve RLS için SQL kurulumu. Kaynak kod projesidir; canlı servis demosu değildir.'],
   'project_link': 'Depoyu incele', 'project_note': 'Kaynak kod GitHub’da', 'all_projects': 'GitHub’daki tüm herkese açık çalışmalarım',
-  'cert_kicker': 'ÖĞRENME İZLERİ', 'cert_heading': 'Bilgiyi büyütmek.\nAdım adım.', 'cert_intro': 'BTK Akademi’de tamamladığım eğitimler. Her sertifikanın özgün PDF belgesini açabilirsin.',
-  'cert_titles': ['Ağ Temelleri', 'Siber Güvenliğe Giriş', 'Siber Güvenlikte Linux İşletim Sistemleri', 'Sıfırdan İleri Seviye Python Programlama'],
-  'cert_dates': ['02 Ocak 2026', '31 Aralık 2025', '09 Ocak 2026', '30 Nisan 2026'], 'cert_action': 'Belgeyi aç', 'new_tab': 'yeni sekmede açılır',
+  'cert_kicker': 'ÖĞRENME İZLERİ', 'cert_heading': 'Bilgiyi büyütmek.\nAdım adım.', 'cert_intro': 'BTK Akademi ve Udemy’de tamamladığım eğitimler. Her sertifikanın özgün PDF belgesini açabilirsin.',
+  'cert_action': 'Belgeyi aç', 'new_tab': 'yeni sekmede açılır',
   'contact_kicker': 'BİR SONRAKİ ADIM', 'contact_heading': 'Güzel işler,\nbir merhabayla başlar.', 'contact_intro': 'Bir staj fırsatı, proje fikri ya da sadece bir merhaba. Mesajını okumayı isterim.',
   'mail': 'E-posta gönder', 'copy': 'E-postayı kopyala', 'copied': 'E-posta adresi kopyalandı.', 'copy_fail': 'Kopyalanamadı. Adresi seçerek kopyalayabilirsin.',
   'footer': 'Merakla öğreniyor, özenle üretiyorum.', 'top': 'Başa dön', 'lang_name': 'Türkçe',
  },
  'en': {
   'title': 'Ege Ogutucu | Python & Backend Development Portfolio',
-  'description': 'The personal portfolio of Ege Ogutucu. Explore Python, backend and cybersecurity learning projects, BTK Academy certificates, and contact information.',
+  'description': 'The personal portfolio of Ege Ogutucu. Explore Python, backend and cybersecurity learning projects, BTK Academy and Udemy certificates, and contact information.',
   'nav': ['About', 'Projects', 'Certificates', 'Contact'], 'skip': 'Skip to content', 'language': 'TR', 'language_label': 'Bu siteyi Türkçe görüntüle', 'language_href': 'index.html',
   'contact_short': 'Let’s talk', 'menu': 'Open menu', 'menu_close': 'Close menu',
   'availability': 'Open to internship opportunities', 'role': 'Python, backend, and endless curiosity.',
@@ -65,9 +103,8 @@ COPY = {
   'project_titles': ['Python Practice Projects', 'Python VPN & Network Monitoring', 'Supabase Auth REST API'],
   'project_desc': ['A city weather app using wttr.in, a Hacker News headline scraper, and a four-operation CLI calculator. Small applications that turn Python learning into practice.', 'A Python project with IP discovery and geolocation, CSV logging, optional Telegram alerts, and ping/speed-test helpers. Focused on network monitoring and diagnostics, not on managing VPN tunnels.', 'Register, login, logout, and token-refresh flows with Express and Supabase Auth. Bearer-token-protected profile read/update endpoints and SQL setup for RLS. A source code project, not a deployed service demo.'],
   'project_link': 'Explore repository', 'project_note': 'Source code on GitHub', 'all_projects': 'All my public work on GitHub',
-  'cert_kicker': 'LEARNING MILESTONES', 'cert_heading': 'Growing my knowledge.\nStep by step.', 'cert_intro': 'Courses I completed at BTK Academy. Each certificate links to its original PDF document.',
-  'cert_titles': ['Network Fundamentals', 'Introduction to Cybersecurity', 'Linux Operating Systems in Cybersecurity', 'Python Programming: From Beginner to Advanced'],
-  'cert_dates': ['02 January 2026', '31 December 2025', '09 January 2026', '30 April 2026'], 'cert_action': 'View certificate', 'new_tab': 'opens in a new tab',
+  'cert_kicker': 'LEARNING MILESTONES', 'cert_heading': 'Growing my knowledge.\nStep by step.', 'cert_intro': 'Courses I completed at BTK Academy and Udemy. Each certificate links to its original PDF document.',
+  'cert_action': 'View certificate', 'new_tab': 'opens in a new tab',
   'contact_kicker': 'THE NEXT STEP', 'contact_heading': 'Good things start\nwith a hello.', 'contact_intro': 'An internship opportunity, a project idea, or simply a hello. I’d love to hear from you.',
   'mail': 'Send an email', 'copy': 'Copy email address', 'copied': 'Email address copied.', 'copy_fail': 'Could not copy. You can select and copy the address.',
   'footer': 'Learning with curiosity. Building with care.', 'top': 'Back to top', 'lang_name': 'English',
@@ -93,8 +130,10 @@ def build(lang):
           <div class="project-body"><p class="project-type">{c['project_type'][i]}</p><h3 class="project-title">{c['project_titles'][i]}</h3><p class="project-description">{c['project_desc'][i]}</p><div class="tags">{''.join(f'<span>{escape(t)}</span>' for t in tags)}</div><a class="project-link" href="https://github.com/Egeogutucu26/{repo}" target="_blank" rel="noopener noreferrer" aria-label="{escape(c['project_titles'][i] + ': ' + c['project_link'] + ', ' + c['new_tab'])}">{c['project_link']} {ext}</a></div>
         </article>''')
     certificates = []
-    for i,(file,date) in enumerate([('ag-temelleri.pdf','2026-01-02'),('siber-linux.pdf','2025-12-31'),('siber-guvenlik-giris.pdf','2026-01-09'),('python-siber.pdf','2026-04-30')]):
-        certificates.append(f'''<article class="certificate-row"><span class="certificate-number">0{i+1}</span><div class="certificate-title"><h3>{c['cert_titles'][i]}</h3><p class="certificate-provider">BTK {'Akademi' if lang=='tr' else 'Academy'}</p></div><time class="certificate-date" datetime="{date}">{c['cert_dates'][i]}</time><a class="certificate-link" href="{file}" target="_blank" rel="noopener noreferrer" aria-label="{escape(c['cert_titles'][i] + ': ' + c['cert_action'] + ', ' + c['new_tab'])}">{c['cert_action']} {ext}</a></article>''')
+    for i, cert in enumerate(CERTIFICATES, 1):
+        title = cert[lang]
+        label = escape(title + ': ' + c['cert_action'] + ', ' + c['new_tab'])
+        certificates.append(f'''<article class="certificate-row"><span class="certificate-number">{i:02d}</span><div class="certificate-title"><h3>{escape(title)}</h3><p class="certificate-provider">{escape(format_provider(cert, lang))}</p></div><time class="certificate-date" datetime="{cert['date']}">{format_date(cert['date'], lang)}</time><a class="certificate-link" href="{escape(cert['file'])}" target="_blank" rel="noopener noreferrer" aria-label="{label}">{c['cert_action']} {ext}</a></article>''')
     schema = {'@context':'https://schema.org','@type':'Person','name':'Ege Öğütücü','url':ORIGIN+'/', 'sameAs':['https://github.com/Egeogutucu26','https://www.linkedin.com/in/ege-%C3%B6%C4%9F%C3%BCt%C3%BCc%C3%BC-393560169'], 'description':c['about_lead']}
     html = f'''<!doctype html>
 <html lang="{lang}">
@@ -184,6 +223,9 @@ def build(lang):
 
 if __name__ == '__main__':
     PUBLIC.mkdir(exist_ok=True)
+    missing = [cert['file'] for cert in CERTIFICATES if not (PUBLIC / cert['file']).is_file()]
+    if missing:
+        raise SystemExit('Eksik sertifika PDF dosyası: ' + ', '.join(missing))
     for language in ['tr','en']:
         build(language)
     (PUBLIC/'manus-routes.json').write_text(json.dumps({'routes':[{'path':'/','title':'Ege Öğütücü'},{'path':'/index.html','title':'Ege Öğütücü — Türkçe'},{'path':'/EN.html','title':'Ege Ogutucu — English'}]},ensure_ascii=False)+'\n')
